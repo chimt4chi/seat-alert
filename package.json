@@ -1,0 +1,8 @@
+{
+  "name": "seat-alert",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "railkit": "6.1.0"
+  }
+}

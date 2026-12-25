@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b5c4a">
+<title>Seat Alert</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="page.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header><h1>Seat Alert</h1><button id="install" type="button" hidden>Install app</button></header>
+<main>
+  <p id="message" role="status">Loading</p>
+
+  <form id="enter" class="card" hidden>
+    <h2>Welcome</h2>
+    <label>Your passcode <input id="passcode" type="password" autocomplete="current-password" required></label>
+    <p class="quiet">The one you chose when you set up the app. This phone remembers it.</p>
+    <button class="main">Open</button>
+  </form>
+
+  <section id="alerts" class="card" hidden>
+    <h2 id="alerts-title">Turn on alerts</h2>
+    <p id="alerts-text">Your phone will tell you when seats open, even when this app is closed.</p>
+    <button id="turn-on" type="button" class="main">Turn on alerts</button>
+  </section>
+
+  <section id="watching" class="card" hidden>
+    <p id="state"></p>
+    <div>
+      <h2 id="train"></h2>
+      <p id="route"></p>
+      <p id="leaves" class="quiet"></p>
+    </div>
+    <ul id="results"></ul>
+    <p id="times" class="quiet"></p>
+    <p id="trouble" class="bad"></p>
+    <a id="book" class="button main" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">Book on IRCTC</a>
+    <div class="pair">
+      <button id="check" type="button">Check now</button>
+      <button id="stop" type="button">Stop watching</button>
+    </div>
+  </section>
+
+  <form id="trip" hidden novalidate>
+    <section class="card">
+      <h2><label for="number">Train number</label></h2>
+      <div class="find">
+        <input id="number" inputmode="numeric" maxlength="5" placeholder="Like 12191" autocomplete="off">
+        <button id="find" type="button" class="main">Find</button>
+      </div>
+      <p id="found"></p>
+      <button id="by-hand" type="button" class="link">Type the stations myself</button>
+    </section>
+
+    <div id="rest" hidden>
+      <section class="card">
+        <h2>Your journey</h2>
+        <div id="listed">
+          <label>Get on at <select id="from"></select></label>
+          <label>Get off at <select id="to"></select></label>
+        </div>
+        <div id="typed" hidden>
+          <div class="pair">
+            <label>From code <input id="from-code" maxlength="5" placeholder="NZM" autocapitalize="characters" autocomplete="off"></label>
+            <label>To code <input id="to-code" maxlength="5" placeholder="GWL" autocapitalize="characters" autocomplete="off"></label>
+          </div>
+          <label>Leaves your station at <input id="time" type="time"></label>
+          <p class="quiet">The codes and the time are on your ticket and in IRCTC's search.</p>
+        </div>
+        <fieldset>
+          <legend>Day you get on</legend>
+          <div class="chips three">
+            <label><input type="radio" name="day" value="0" checked><span>Today</span></label>
+            <label><input type="radio" name="day" value="1"><span>Tomorrow</span></label>
+            <label><input type="radio" name="day" value="other"><span>Other day</span></label>
+          </div>
+        </fieldset>
+        <label id="other" hidden>Date <input id="date" type="date"></label>
+      </section>
+
+      <section class="card">
+        <h2 id="classes-title">Classes you want</h2>
+        <div id="classes" class="chips two" role="group" aria-labelledby="classes-title"></div>
+        <fieldset>
+          <legend>Seats you need</legend>
+          <div id="people" class="chips six"></div>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2>When to check</h2>
+        <div class="chips one">
+          <label><input type="radio" name="when" value="chart" checked><span><b>After the chart is made</b><small id="chart">When current booking opens</small></span></label>
+          <label><input type="radio" name="when" value="now"><span><b>Start now</b><small>If the chart is already made</small></span></label>
+        </div>
+        <label>How often <select id="every"></select></label>
+        <p id="plan" class="quiet"></p>
+      </section>
+
+      <button class="main big">Start watching</button>
+    </div>
+  </form>
+
+  <p id="foot" hidden><button id="test" type="button" class="link">Send a test alert</button></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Your RailKit key and trip, and the downloaded package.
+data/
+node_modules/
+__pycache__/

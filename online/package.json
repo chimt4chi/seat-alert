@@ -1,0 +1,21 @@
+{
+  "name": "seat-alert-online",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node pack.js && nitro build",
+    "test": "node --test --test-concurrency=2 tests/*.test.js"
+  },
+  "dependencies": {
+    "nitro": "3.0.26122300",
+    "railkit": "6.1.0",
+    "web-push": "4.0.0",
+    "workflow": "5.13.2"
+  },
+  "devDependencies": {
+    "rolldown": "^1.6.0"
+  }
+}
